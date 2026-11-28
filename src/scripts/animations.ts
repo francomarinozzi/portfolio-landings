@@ -99,6 +99,22 @@ function setupVideos() {
   });
 }
 
+/* Fotos que pasan de blanco y negro a color cuando su grupo entra en pantalla.
+   La transición la hace CSS (clase .is-color); acá solo se pone y se saca la clase. */
+function setupColorize() {
+  const groups = new Set($$('[data-colorize]').map((el) => el.parentElement ?? el));
+  groups.forEach((group) => {
+    const photos = $$('[data-colorize]', group);
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.35) photos.forEach((p) => p.classList.add('is-color'));
+        else if (!entry.isIntersecting) photos.forEach((p) => p.classList.remove('is-color'));
+      },
+      { threshold: [0, 0.35] },
+    ).observe(group);
+  });
+}
+
 /* =========================================================
    Arranque
    ========================================================= */
@@ -108,6 +124,7 @@ export let lenis: Lenis | undefined;
 
 setupSlides();
 setupVideos();
+setupColorize();
 
 if (reduceMotion) {
   setupMenu();
@@ -159,6 +176,20 @@ if (reduceMotion) {
         },
       );
     });
+  });
+
+  /* Parallax suave: data-parallax="px" que se desplaza el elemento a lo largo del scroll */
+  $$<HTMLElement>('[data-parallax]').forEach((el) => {
+    const distance = Number(el.dataset.parallax) || 0;
+    gsap.fromTo(
+      el,
+      { y: -distance / 2 },
+      {
+        y: distance / 2,
+        ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
+      },
+    );
   });
 
   /* Bloques que aparecen al hacer scroll */

@@ -140,6 +140,13 @@ html.js-anim [data-reveal] {
 html.js-anim [data-split] {
   visibility: hidden;
 }
+html.js-anim [data-colorize] {
+  filter: grayscale(1) brightness(0.85);
+  transition: filter 1.6s var(--ease-out-expo);
+}
+html.js-anim [data-colorize].is-color {
+  filter: none;
+}
 .split-line {
   overflow: hidden;
   padding-bottom: 0.1em;

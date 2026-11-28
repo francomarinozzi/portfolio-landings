@@ -1,5 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../data/site';
+import diploma from '../assets/about/diploma.jpg';
+import retrato from '../assets/about/retrato.jpg';
 
 const values = [
   {
@@ -20,12 +23,39 @@ const values = [
 <section id="quien-soy" class="mx-auto max-w-7xl scroll-mt-16 px-5 py-28 md:px-8 md:py-40">
   <div class="grid gap-10 lg:grid-cols-[14rem_1fr]">
     <p class="label" data-reveal>Quién soy</p>
-    <div>
-      <p class="text-[clamp(1.6rem,3.2vw,2.8rem)] leading-[1.15] font-medium tracking-[-0.03em]" data-scrub-text>
+    <div class="grid items-center gap-16 md:grid-cols-[1fr_minmax(16rem,22rem)] md:gap-12 lg:gap-16">
+      <p class="text-[clamp(1.6rem,2.7vw,2.5rem)] leading-[1.15] font-medium tracking-[-0.03em]" data-scrub-text>
         Soy {site.name}, técnico universitario en Programación y estudiante de la Licenciatura en Ciberseguridad en
         la UNAHUR. Trabajo como desarrollador de software a tiempo completo, pero decidí aprovechar mi tiempo libre
         para ayudar a empresas y comercios a mejorar su presencia en internet.
       </p>
+
+      <!-- Fotos: la principal arriba a la derecha, el retrato superpuesto abajo a la izquierda -->
+      <div class="relative mx-auto w-full max-w-sm pb-20 pl-14 md:max-w-none" data-reveal>
+        <figure class="photo relative aspect-[4/5]" data-parallax="-40" data-colorize>
+          <Image
+            src={diploma}
+            alt={`${site.name} en el acto de graduación de la UNAHUR`}
+            widths={[400, 640, 900]}
+            sizes="(min-width: 768px) 22rem, 80vw"
+            class="size-full object-cover"
+          />
+        </figure>
+        <figure class="photo absolute bottom-0 left-0 aspect-[4/5] w-[52%] -rotate-3 ring-8 ring-night" data-parallax="40" data-colorize>
+          <Image
+            src={retrato}
+            alt={`${site.name} con su diploma en la entrada de la UNAHUR`}
+            widths={[300, 480]}
+            sizes="(min-width: 768px) 12rem, 42vw"
+            class="size-full object-cover"
+          />
+        </figure>
+        <span
+          class="absolute -top-4 -right-2 rotate-6 rounded-full bg-neon px-4 py-2 font-mono text-[0.7rem] font-medium tracking-[0.08em] text-night uppercase shadow-[0_10px_30px_-10px_rgb(255_91_31/.6)]"
+        >
+          Técnico en Programación
+        </span>
+      </div>
     </div>
   </div>
 
@@ -40,3 +70,17 @@ const values = [
     }
   </ol>
 </section>
+
+<style>
+  .photo {
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: var(--color-night-2);
+  }
+  .photo :global(img) {
+    transition: transform 1s var(--ease-out-expo);
+  }
+  .photo:hover :global(img) {
+    transform: scale(1.05);
+  }
+</style>
